@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://bx4x2ikycvdbq"]
+
+[ext_resource type="Texture2D" uid="uid://cd5e5batmt1pr" path="res://Assets/UI/MenuTexts.png" id="1_y0aeb"]
+
+[resource]
+atlas = ExtResource("1_y0aeb")
+region = Rect2(1, 17, 41, 14)

@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://bf2b4ee53hxhm"]
+
+[ext_resource type="Script" uid="uid://da12plr0jh3m2" path="res://Scenes/Player.cs" id="1_dewec"]
+[ext_resource type="Texture2D" uid="uid://bc4p6lrvpj5rb" path="res://Assets/Spritesheets/Ship.png" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://bslliy0mt3f2h" path="res://Assets/Spritesheets/Hitbox.png" id="2_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://c312bdmo7k3v3" path="res://Assets/Spritesheets/HitboxAura.png" id="3_gntrk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qbkls"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rpqav"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ixxa"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dewec"]
+radius = 12.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qbkls"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rpqav")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_dewec")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_qbkls")
+
+[node name="ActivateBox" type="Area2D" parent="."]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActivateBox"]
+shape = SubResource("CircleShape2D_rpqav")
+
+[node name="CollectionBox" type="Area2D" parent="."]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionBox"]
+shape = SubResource("CircleShape2D_5ixxa")
+
+[node name="Grazebox" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grazebox"]
+shape = SubResource("CircleShape2D_dewec")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+z_index = -3
+sprite_frames = SubResource("SpriteFrames_qbkls")
+
+[node name="Focus" type="Sprite2D" parent="."]
+visible = false
+z_index = 3
+texture = ExtResource("2_kyqiw")
+
+[node name="OutsideFocus" type="Sprite2D" parent="."]
+visible = false
+z_index = 3
+texture = ExtResource("3_gntrk")

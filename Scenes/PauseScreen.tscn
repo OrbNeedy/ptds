@@ -1,0 +1,161 @@
+[gd_scene load_steps=9 format=3 uid="uid://dvmu3hkeinv61"]
+
+[ext_resource type="Script" uid="uid://cj2tts0juouax" path="res://Scripts/PauseScreen.cs" id="1_opfv8"]
+[ext_resource type="Texture2D" uid="uid://bhgmvpi538urb" path="res://Resources/UiElements/ResumeOption.tres" id="2_8uhfr"]
+[ext_resource type="Script" uid="uid://5iposi6m35jk" path="res://MenuButton.gd" id="3_cjlot"]
+[ext_resource type="Texture2D" uid="uid://d0in2op5mnohs" path="res://Resources/UiElements/RestartOption.tres" id="4_ro3cd"]
+[ext_resource type="LabelSettings" uid="uid://dokxjn41ynt0k" path="res://Resources/Fonts/UiFont.tres" id="5_j0qf3"]
+[ext_resource type="Texture2D" uid="uid://dfgy0fi6kbq7t" path="res://Resources/UiElements/RetreatOption.tres" id="5_vwoe1"]
+[ext_resource type="Texture2D" uid="uid://bed6na3tu42ul" path="res://Resources/UiElements/YesOption.tres" id="6_pligp"]
+[ext_resource type="Texture2D" uid="uid://cmxlqfextnx7o" path="res://Resources/UiElements/NoOption.tres" id="7_pligp"]
+
+[node name="PauseScreen" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_opfv8")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 640.0
+offset_bottom = 380.0
+color = Color(0.44, 0.12, 0.6, 0.498039)
+
+[node name="ResumeButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -20.0
+offset_right = 31.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../RetreatButton")
+focus_neighbor_bottom = NodePath("../RestartButton")
+texture_normal = ExtResource("2_8uhfr")
+texture_pressed = ExtResource("2_8uhfr")
+texture_hover = ExtResource("2_8uhfr")
+texture_disabled = ExtResource("2_8uhfr")
+texture_focused = ExtResource("2_8uhfr")
+script = ExtResource("3_cjlot")
+focused = true
+
+[node name="RestartButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_right = 36.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../ResumeButton")
+focus_neighbor_bottom = NodePath("../RetreatButton")
+texture_normal = ExtResource("4_ro3cd")
+texture_pressed = ExtResource("4_ro3cd")
+texture_hover = ExtResource("4_ro3cd")
+texture_disabled = ExtResource("4_ro3cd")
+texture_focused = ExtResource("4_ro3cd")
+script = ExtResource("3_cjlot")
+
+[node name="RetreatButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = 20.0
+offset_right = 35.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../RestartButton")
+focus_neighbor_bottom = NodePath("../ResumeButton")
+texture_normal = ExtResource("5_vwoe1")
+texture_pressed = ExtResource("5_vwoe1")
+texture_hover = ExtResource("5_vwoe1")
+texture_disabled = ExtResource("5_vwoe1")
+texture_focused = ExtResource("5_vwoe1")
+script = ExtResource("3_cjlot")
+
+[node name="ConfirmPrompt" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -24.0
+offset_right = 320.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Confirm prompt?"
+label_settings = ExtResource("5_j0qf3")
+horizontal_alignment = 1
+
+[node name="AcceptButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_right = 16.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../CancelButton")
+focus_neighbor_bottom = NodePath("../CancelButton")
+texture_normal = ExtResource("6_pligp")
+texture_pressed = ExtResource("6_pligp")
+texture_hover = ExtResource("6_pligp")
+texture_disabled = ExtResource("6_pligp")
+texture_focused = ExtResource("6_pligp")
+script = ExtResource("3_cjlot")
+
+[node name="CancelButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.5
+offset_top = 20.0
+offset_right = 11.5
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../AcceptButton")
+focus_neighbor_bottom = NodePath("../AcceptButton")
+texture_normal = ExtResource("7_pligp")
+texture_pressed = ExtResource("7_pligp")
+texture_hover = ExtResource("7_pligp")
+texture_disabled = ExtResource("7_pligp")
+texture_focused = ExtResource("7_pligp")
+script = ExtResource("3_cjlot")

@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://doh1mswu4007q"]
+
+[ext_resource type="Script" uid="uid://cqkuj6ocjpsf0" path="res://Scenes/ShotVisualization.cs" id="1_1du15"]
+[ext_resource type="Script" uid="uid://3mdr6bv4helj" path="res://Scripts/BulletField.cs" id="1_68ym4"]
+[ext_resource type="PackedScene" uid="uid://bf2b4ee53hxhm" path="res://Scenes/Player.tscn" id="2_dp04e"]
+[ext_resource type="Texture2D" uid="uid://dol6stmkatwyl" path="res://Assets/Spritesheets/ShotShowcaseBackground.png" id="2_u47a7"]
+[ext_resource type="PackedScene" uid="uid://diw85fq3aly6u" path="res://Scenes/IconCounter.tscn" id="5_24g05"]
+[ext_resource type="Texture2D" uid="uid://ba7lb24xdmqtu" path="res://Resources/Items/PowerItem.tres" id="6_tubs8"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_u47a7"]
+viewport_path = NodePath("SubViewport")
+
+[node name="ShotVisualizer" type="Control" node_paths=PackedStringArray("playerInstance", "fieldInstance", "visualizerViewport", "finalImage", "powerCounter")]
+process_mode = 1
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_1du15")
+playerInstance = NodePath("SubViewport/Player")
+fieldInstance = NodePath("SubViewport/VisualizerGame")
+visualizerViewport = NodePath("SubViewport")
+finalImage = NodePath("TextureRect")
+powerCounter = NodePath("SubViewport/IconCounter")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 120.0
+texture = SubResource("ViewportTexture_u47a7")
+expand_mode = 1
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(360, 120)
+
+[node name="Background" type="TextureRect" parent="SubViewport"]
+z_index = -3
+offset_right = 360.0
+offset_bottom = 120.0
+texture = ExtResource("2_u47a7")
+
+[node name="VisualizerGame" type="Node2D" parent="SubViewport" node_paths=PackedStringArray("GamePlayer")]
+texture_filter = 1
+script = ExtResource("1_68ym4")
+GamePlayer = NodePath("../Player")
+BulletBoundaries = Rect2(0, 0, 360, 120)
+
+[node name="Player" parent="SubViewport" instance=ExtResource("2_dp04e")]
+position = Vector2(60, 60)
+monitoring = false
+monitorable = false
+PlayerControled = false
+
+[node name="IconCounter" parent="SubViewport" instance=ExtResource("5_24g05")]
+offset_top = 100.0
+offset_right = 64.0
+offset_bottom = 120.0
+maxDisplayedIcons = -1
+targetDisplayedIcons = 0
+iconTexture = ExtResource("6_tubs8")

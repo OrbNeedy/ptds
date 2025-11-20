@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://b4o05erxc6b3x"]
+
+[ext_resource type="Texture2D" uid="uid://dlohng861sk70" path="res://Assets/UI/HUDIcons.png" id="1_wdpug"]
+
+[resource]
+atlas = ExtResource("1_wdpug")
+region = Rect2(1, 2, 18, 17)

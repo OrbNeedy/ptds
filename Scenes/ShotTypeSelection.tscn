@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3 uid="uid://c6bv650lnrtsj"]
+
+[ext_resource type="Script" uid="uid://c84i84f8eqd64" path="res://Scripts/ShotTypeSelection.cs" id="1_4j5wx"]
+[ext_resource type="Texture2D" uid="uid://maa0asepprb" path="res://Resources/UiElements/WideOptionButton.tres" id="1_elwq5"]
+[ext_resource type="Texture2D" uid="uid://f3wnxsrd5wx7" path="res://Resources/UiElements/WideOptionButtonSelected.tres" id="2_4j5wx"]
+[ext_resource type="Script" uid="uid://5iposi6m35jk" path="res://MenuButton.gd" id="3_arbhe"]
+[ext_resource type="Texture2D" uid="uid://ovu5von3t6ib" path="res://Resources/UiElements/FocusOptionButton.tres" id="4_x6ba1"]
+[ext_resource type="Texture2D" uid="uid://bjo0plui68smd" path="res://Resources/UiElements/FocusOptionButtonSelected.tres" id="5_t45y7"]
+[ext_resource type="Texture2D" uid="uid://d0s2pb5te76a7" path="res://Resources/UiElements/TrickOptionButton.tres" id="6_b7tcy"]
+[ext_resource type="Texture2D" uid="uid://dxy3mfnw05dqk" path="res://Resources/UiElements/TrickOptionButtonSelected.tres" id="7_jmtw6"]
+[ext_resource type="PackedScene" uid="uid://doh1mswu4007q" path="res://Scenes/ShotVisualization.tscn" id="8_sug4v"]
+
+[node name="ShotTypeSelection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4j5wx")
+
+[node name="WType" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -112.0
+offset_right = -96.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../TType")
+focus_neighbor_right = NodePath("../FType")
+texture_normal = ExtResource("1_elwq5")
+texture_pressed = ExtResource("2_4j5wx")
+texture_hover = ExtResource("2_4j5wx")
+texture_disabled = ExtResource("1_elwq5")
+texture_focused = ExtResource("2_4j5wx")
+script = ExtResource("3_arbhe")
+focused = true
+auto_darken = false
+
+[node name="FType" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -112.0
+offset_right = 48.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../WType")
+focus_neighbor_right = NodePath("../TType")
+texture_normal = ExtResource("4_x6ba1")
+texture_pressed = ExtResource("5_t45y7")
+texture_hover = ExtResource("5_t45y7")
+texture_disabled = ExtResource("4_x6ba1")
+texture_focused = ExtResource("5_t45y7")
+script = ExtResource("3_arbhe")
+auto_darken = false
+
+[node name="TType" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 96.0
+offset_top = -112.0
+offset_right = 192.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../FType")
+focus_neighbor_right = NodePath("../WType")
+texture_normal = ExtResource("6_b7tcy")
+texture_pressed = ExtResource("7_jmtw6")
+texture_hover = ExtResource("7_jmtw6")
+texture_disabled = ExtResource("6_b7tcy")
+texture_focused = ExtResource("7_jmtw6")
+script = ExtResource("3_arbhe")
+auto_darken = false
+
+[node name="ShotVisualizer" parent="." instance=ExtResource("8_sug4v")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 20.0
+offset_right = -180.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2

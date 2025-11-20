@@ -1,0 +1,46 @@
+{
+  "2": {
+    "spawnData": [
+      {
+        "life": 100,
+        "behavior": 1,
+        "posX": 0,
+        "posY": 0,
+        "score": 2000,
+        "item": 0
+      },
+      {
+        "life": 100,
+        "behavior": 1,
+        "posX": 0,
+        "posY": 100,
+        "score": 2000,
+        "item": 1
+      }
+    ],
+    "bulletSpawnData": [
+    ]
+  },
+  "5": {
+    "spawnData": [
+      {
+        "life": 100,
+        "behavior": 1,
+        "posX": 0,
+        "posY": 0,
+        "score": 2000,
+        "item": 0
+      },
+      {
+        "life": 100,
+        "behavior": 1,
+        "posX": 0,
+        "posY": 100,
+        "score": 2000,
+        "item": 1
+      }
+    ],
+    "bulletSpawnData": [
+    ]
+  }
+}

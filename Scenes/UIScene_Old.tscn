@@ -1,0 +1,438 @@
+[gd_scene load_steps=23 format=3 uid="uid://cw5mrrit80r6r"]
+
+[ext_resource type="Script" uid="uid://ba01nlbtrjo5l" path="res://Scripts/Ui.cs" id="1_21e0e"]
+[ext_resource type="Texture2D" uid="uid://c5mkb4ilcjyy5" path="res://Assets/UI/Title-export.png" id="2_bat2k"]
+[ext_resource type="Texture2D" uid="uid://cdpfpfav4idly" path="res://Resources/UiElements/StartOption.tres" id="3_vhn83"]
+[ext_resource type="Script" uid="uid://5iposi6m35jk" path="res://MenuButton.gd" id="4_nl5u6"]
+[ext_resource type="Texture2D" uid="uid://dpmw7daxkupm5" path="res://Resources/UiElements/OptionsOption.tres" id="5_6c88u"]
+[ext_resource type="Texture2D" uid="uid://bx4x2ikycvdbq" path="res://Resources/UiElements/ExitOption.tres" id="6_kuhrb"]
+[ext_resource type="LabelSettings" uid="uid://dokxjn41ynt0k" path="res://Resources/Fonts/UiFont.tres" id="7_n3uv0"]
+[ext_resource type="Theme" uid="uid://bhy3m6b0veua4" path="res://Resources/Bars/ResourceBar.tres" id="8_pt8rv"]
+[ext_resource type="Texture2D" uid="uid://c0dxwpl3fbid2" path="res://Resources/UiElements/EasyOption.tres" id="9_3o6py"]
+[ext_resource type="Texture2D" uid="uid://mgty64ncxejq" path="res://Resources/UiElements/NormalOption.tres" id="10_vpsiu"]
+[ext_resource type="Texture2D" uid="uid://bprvkwt6n23at" path="res://Resources/UiElements/HardOption.tres" id="11_nbkbe"]
+[ext_resource type="Texture2D" uid="uid://bah2i3slu4k5l" path="res://Resources/UiElements/AnomalyOption.tres" id="12_iqv0u"]
+[ext_resource type="Texture2D" uid="uid://maa0asepprb" path="res://Resources/UiElements/WideOptionButton.tres" id="13_ce5l4"]
+[ext_resource type="Texture2D" uid="uid://f3wnxsrd5wx7" path="res://Resources/UiElements/WideOptionButtonSelected.tres" id="14_ftp43"]
+[ext_resource type="Texture2D" uid="uid://ovu5von3t6ib" path="res://Resources/UiElements/FocusOptionButton.tres" id="15_bkp2l"]
+[ext_resource type="Texture2D" uid="uid://bjo0plui68smd" path="res://Resources/UiElements/FocusOptionButtonSelected.tres" id="16_2p3la"]
+[ext_resource type="Texture2D" uid="uid://d0s2pb5te76a7" path="res://Resources/UiElements/TrickOptionButton.tres" id="17_uhshu"]
+[ext_resource type="Texture2D" uid="uid://dxy3mfnw05dqk" path="res://Resources/UiElements/TrickOptionButtonSelected.tres" id="18_yg08h"]
+[ext_resource type="PackedScene" uid="uid://doh1mswu4007q" path="res://Scenes/ShotVisualization.tscn" id="19_1vh21"]
+[ext_resource type="Texture2D" uid="uid://bquub3oxkk6cd" path="res://Assets/UI/HUD.png" id="20_tbch0"]
+[ext_resource type="PackedScene" uid="uid://diw85fq3aly6u" path="res://Scenes/IconCounter.tscn" id="21_pcgpg"]
+[ext_resource type="Texture2D" uid="uid://b4o05erxc6b3x" path="res://Resources/UiElements/LifeIcon.tres" id="22_0c1fe"]
+
+[node name="UI" type="Control" node_paths=PackedStringArray("title", "startButton", "optionsButton", "exitButton", "bulletCount", "fpsCount", "scoreCount", "grazeCount", "powerCount", "hud", "bossBar", "lifeCounter", "bombCounter", "shotVisualizer", "easyDifficultyButton", "normalDifficultyButton", "hardDifficultyButton", "anomalyDifficultyButton", "extraDifficultyButton", "shotTypeSelection")]
+z_index = 10
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0
+script = ExtResource("1_21e0e")
+title = NodePath("Title")
+startButton = NodePath("StartButton")
+optionsButton = NodePath("OptionsButton")
+exitButton = NodePath("ExitButton")
+bulletCount = NodePath("BulletCounter")
+fpsCount = NodePath("FpsCounter")
+scoreCount = NodePath("ScoreCounter")
+grazeCount = NodePath("GrazeCounter")
+powerCount = NodePath("PowerBar")
+hud = NodePath("HUD")
+bossBar = NodePath("BossBar")
+lifeCounter = NodePath("LifeCounter")
+bombCounter = NodePath("BombCounter")
+shotVisualizer = NodePath("ShotVisualizer")
+easyDifficultyButton = NodePath("EasyDifficultyButton")
+normalDifficultyButton = NodePath("NormalDifficultyButton")
+hardDifficultyButton = NodePath("HardDifficultyButton")
+anomalyDifficultyButton = NodePath("AnomalyDifficultyButton")
+extraDifficultyButton = NodePath("ExtraDifficultyButton")
+shotTypeSelection = [NodePath(""), NodePath(""), NodePath("")]
+
+[node name="Title" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -205.0
+offset_top = 10.0
+offset_right = 205.0
+offset_bottom = 145.0
+grow_horizontal = 2
+texture = ExtResource("2_bat2k")
+
+[node name="StartButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.5
+offset_right = 26.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../ExitButton")
+focus_neighbor_bottom = NodePath("../OptionsButton")
+texture_normal = ExtResource("3_vhn83")
+texture_pressed = ExtResource("3_vhn83")
+texture_hover = ExtResource("3_vhn83")
+texture_disabled = ExtResource("3_vhn83")
+texture_focused = ExtResource("3_vhn83")
+script = ExtResource("4_nl5u6")
+focused = true
+
+[node name="OptionsButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.5
+offset_top = 20.0
+offset_right = 36.5
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../StartButton")
+focus_neighbor_bottom = NodePath("../ExitButton")
+texture_normal = ExtResource("5_6c88u")
+texture_pressed = ExtResource("5_6c88u")
+texture_hover = ExtResource("5_6c88u")
+texture_disabled = ExtResource("5_6c88u")
+texture_focused = ExtResource("5_6c88u")
+script = ExtResource("4_nl5u6")
+
+[node name="ExitButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = 40.0
+offset_right = 20.5
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../OptionsButton")
+focus_neighbor_bottom = NodePath("../StartButton")
+texture_normal = ExtResource("6_kuhrb")
+texture_pressed = ExtResource("6_kuhrb")
+texture_hover = ExtResource("6_kuhrb")
+texture_disabled = ExtResource("6_kuhrb")
+texture_focused = ExtResource("6_kuhrb")
+script = ExtResource("4_nl5u6")
+
+[node name="BulletCounter" type="Label" parent="."]
+visible = false
+z_index = 3
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -18.0
+offset_right = 640.0
+grow_vertical = 0
+text = "Bullets: 0"
+label_settings = ExtResource("7_n3uv0")
+
+[node name="FpsCounter" type="Label" parent="."]
+visible = false
+z_index = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Fps: 0.0"
+label_settings = ExtResource("7_n3uv0")
+horizontal_alignment = 2
+
+[node name="ScoreCounter" type="Label" parent="."]
+visible = false
+z_index = 3
+layout_mode = 0
+offset_top = 16.0
+offset_right = 160.0
+offset_bottom = 39.0
+text = "0"
+label_settings = ExtResource("7_n3uv0")
+vertical_alignment = 1
+
+[node name="GrazeCounter" type="Label" parent="."]
+visible = false
+z_index = 3
+layout_mode = 0
+offset_left = 176.0
+offset_top = 16.0
+offset_right = 296.0
+offset_bottom = 40.0
+text = "0"
+label_settings = ExtResource("7_n3uv0")
+
+[node name="PowerBar" type="ProgressBar" parent="."]
+visible = false
+self_modulate = Color(0.9, 0.6, 0, 1)
+z_index = 3
+layout_mode = 0
+offset_left = 312.0
+offset_top = 20.0
+offset_right = 416.0
+offset_bottom = 36.0
+theme = ExtResource("8_pt8rv")
+show_percentage = false
+
+[node name="EasyDifficultyButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -80.0
+offset_right = 20.5
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_bottom = NodePath("../NormalDifficultyButton")
+texture_normal = ExtResource("9_3o6py")
+texture_pressed = ExtResource("9_3o6py")
+texture_hover = ExtResource("9_3o6py")
+texture_disabled = ExtResource("9_3o6py")
+texture_focused = ExtResource("9_3o6py")
+script = ExtResource("4_nl5u6")
+
+[node name="NormalDifficultyButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -60.0
+offset_right = 31.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../EasyDifficultyButton")
+focus_neighbor_bottom = NodePath("../HardDifficultyButton")
+texture_normal = ExtResource("10_vpsiu")
+texture_pressed = ExtResource("10_vpsiu")
+texture_hover = ExtResource("10_vpsiu")
+texture_disabled = ExtResource("10_vpsiu")
+texture_focused = ExtResource("10_vpsiu")
+script = ExtResource("4_nl5u6")
+focused = true
+
+[node name="HardDifficultyButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -40.0
+offset_right = 21.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../NormalDifficultyButton")
+focus_neighbor_bottom = NodePath("../AnomalyDifficultyButton")
+texture_normal = ExtResource("11_nbkbe")
+texture_pressed = ExtResource("11_nbkbe")
+texture_hover = ExtResource("11_nbkbe")
+texture_disabled = ExtResource("11_nbkbe")
+texture_focused = ExtResource("11_nbkbe")
+script = ExtResource("4_nl5u6")
+
+[node name="AnomalyDifficultyButton" type="TextureButton" parent="."]
+visible = false
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -20.0
+offset_right = 36.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../HardDifficultyButton")
+texture_normal = ExtResource("12_iqv0u")
+texture_pressed = ExtResource("12_iqv0u")
+texture_hover = ExtResource("12_iqv0u")
+texture_disabled = ExtResource("12_iqv0u")
+texture_focused = ExtResource("12_iqv0u")
+script = ExtResource("4_nl5u6")
+
+[node name="ExtraDifficultyButton" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WType" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -112.0
+offset_right = -96.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../TType")
+focus_neighbor_right = NodePath("../FType")
+texture_normal = ExtResource("13_ce5l4")
+texture_pressed = ExtResource("14_ftp43")
+texture_hover = ExtResource("14_ftp43")
+texture_disabled = ExtResource("13_ce5l4")
+texture_focused = ExtResource("14_ftp43")
+script = ExtResource("4_nl5u6")
+focused = true
+auto_darken = false
+
+[node name="FType" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -112.0
+offset_right = 48.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../WType")
+focus_neighbor_right = NodePath("../TType")
+texture_normal = ExtResource("15_bkp2l")
+texture_pressed = ExtResource("16_2p3la")
+texture_hover = ExtResource("16_2p3la")
+texture_disabled = ExtResource("15_bkp2l")
+texture_focused = ExtResource("16_2p3la")
+script = ExtResource("4_nl5u6")
+auto_darken = false
+
+[node name="TType" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 96.0
+offset_top = -112.0
+offset_right = 192.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../FType")
+focus_neighbor_right = NodePath("../WType")
+texture_normal = ExtResource("17_uhshu")
+texture_pressed = ExtResource("18_yg08h")
+texture_hover = ExtResource("18_yg08h")
+texture_disabled = ExtResource("17_uhshu")
+texture_focused = ExtResource("18_yg08h")
+script = ExtResource("4_nl5u6")
+auto_darken = false
+
+[node name="ShotVisualizer" parent="." instance=ExtResource("19_1vh21")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 20.0
+offset_right = -180.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HUD" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+texture = ExtResource("20_tbch0")
+
+[node name="BossBar" type="ProgressBar" parent="."]
+visible = false
+self_modulate = Color(0.74902, 0.188235, 0.74902, 1)
+z_index = 3
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -15.0
+offset_right = 110.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("8_pt8rv")
+show_percentage = false
+
+[node name="LifeCounter" parent="." instance=ExtResource("21_pcgpg")]
+visible = false
+z_index = 3
+layout_mode = 1
+offset_left = 432.0
+offset_top = 16.0
+offset_right = -104.0
+offset_bottom = -360.0
+maxDisplayedIcons = 4
+iconTexture = ExtResource("22_0c1fe")
+
+[node name="BombCounter" parent="." instance=ExtResource("21_pcgpg")]
+visible = false
+z_index = 3
+layout_mode = 1
+offset_left = 544.0
+offset_top = 16.0
+offset_bottom = -360.0
+maxDisplayedIcons = 4

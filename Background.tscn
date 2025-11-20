@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c38jgnflyqdls"]
+
+[node name="Background" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0

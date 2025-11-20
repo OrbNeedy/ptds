@@ -1,0 +1,118 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7xb1dle4vrao"]
+
+[ext_resource type="Script" uid="uid://bf5mi4harf3kb" path="res://Scripts/DifficultySelection.cs" id="1_anxnd"]
+[ext_resource type="Texture2D" uid="uid://c0dxwpl3fbid2" path="res://Resources/UiElements/EasyOption.tres" id="2_d78rn"]
+[ext_resource type="Script" uid="uid://5iposi6m35jk" path="res://MenuButton.gd" id="3_b3dl1"]
+[ext_resource type="Texture2D" uid="uid://mgty64ncxejq" path="res://Resources/UiElements/NormalOption.tres" id="4_c56pl"]
+[ext_resource type="Texture2D" uid="uid://bprvkwt6n23at" path="res://Resources/UiElements/HardOption.tres" id="5_wbfyw"]
+[ext_resource type="Texture2D" uid="uid://bah2i3slu4k5l" path="res://Resources/UiElements/AnomalyOption.tres" id="6_wcj08"]
+
+[node name="DifficultySelection" type="Control" node_paths=PackedStringArray("lastFocus")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_anxnd")
+lastFocus = NodePath("NormalDifficultyButton")
+
+[node name="EasyDifficultyButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -80.0
+offset_right = 20.5
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_bottom = NodePath("../NormalDifficultyButton")
+texture_normal = ExtResource("2_d78rn")
+texture_pressed = ExtResource("2_d78rn")
+texture_hover = ExtResource("2_d78rn")
+texture_disabled = ExtResource("2_d78rn")
+texture_focused = ExtResource("2_d78rn")
+script = ExtResource("3_b3dl1")
+ignore_focus = true
+
+[node name="NormalDifficultyButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -60.0
+offset_right = 31.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../EasyDifficultyButton")
+focus_neighbor_bottom = NodePath("../HardDifficultyButton")
+texture_normal = ExtResource("4_c56pl")
+texture_pressed = ExtResource("4_c56pl")
+texture_hover = ExtResource("4_c56pl")
+texture_disabled = ExtResource("4_c56pl")
+texture_focused = ExtResource("4_c56pl")
+script = ExtResource("3_b3dl1")
+ignore_focus = true
+
+[node name="HardDifficultyButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -40.0
+offset_right = 21.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../NormalDifficultyButton")
+focus_neighbor_bottom = NodePath("../AnomalyDifficultyButton")
+texture_normal = ExtResource("5_wbfyw")
+texture_pressed = ExtResource("5_wbfyw")
+texture_hover = ExtResource("5_wbfyw")
+texture_disabled = ExtResource("5_wbfyw")
+texture_focused = ExtResource("5_wbfyw")
+script = ExtResource("3_b3dl1")
+ignore_focus = true
+
+[node name="AnomalyDifficultyButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -20.0
+offset_right = 36.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../HardDifficultyButton")
+texture_normal = ExtResource("6_wcj08")
+texture_pressed = ExtResource("6_wcj08")
+texture_hover = ExtResource("6_wcj08")
+texture_disabled = ExtResource("6_wcj08")
+texture_focused = ExtResource("6_wcj08")
+script = ExtResource("3_b3dl1")
+ignore_focus = true
+
+[node name="ExtraDifficultyButton" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

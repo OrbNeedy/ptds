@@ -1,0 +1,98 @@
+[gd_scene load_steps=7 format=3 uid="uid://cnuquc41oywao"]
+
+[ext_resource type="Script" uid="uid://dhtyckpp2jvsf" path="res://Scripts/MainTitle.cs" id="1_ocknv"]
+[ext_resource type="Texture2D" uid="uid://c5mkb4ilcjyy5" path="res://Assets/UI/Title-export.png" id="2_lp8xn"]
+[ext_resource type="Texture2D" uid="uid://cdpfpfav4idly" path="res://Resources/UiElements/StartOption.tres" id="3_jwxmb"]
+[ext_resource type="Script" uid="uid://5iposi6m35jk" path="res://MenuButton.gd" id="4_xqvo5"]
+[ext_resource type="Texture2D" uid="uid://dpmw7daxkupm5" path="res://Resources/UiElements/OptionsOption.tres" id="5_s1n8u"]
+[ext_resource type="Texture2D" uid="uid://bx4x2ikycvdbq" path="res://Resources/UiElements/ExitOption.tres" id="6_pruqj"]
+
+[node name="MainTitle" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ocknv")
+
+[node name="Title" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -205.0
+offset_top = 10.0
+offset_right = 205.0
+offset_bottom = 145.0
+grow_horizontal = 2
+texture = ExtResource("2_lp8xn")
+
+[node name="StartButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.5
+offset_right = 26.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../ExitButton")
+focus_neighbor_bottom = NodePath("../OptionsButton")
+texture_normal = ExtResource("3_jwxmb")
+texture_pressed = ExtResource("3_jwxmb")
+texture_hover = ExtResource("3_jwxmb")
+texture_disabled = ExtResource("3_jwxmb")
+texture_focused = ExtResource("3_jwxmb")
+script = ExtResource("4_xqvo5")
+focused = true
+
+[node name="OptionsButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.5
+offset_top = 20.0
+offset_right = 36.5
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../StartButton")
+focus_neighbor_bottom = NodePath("../ExitButton")
+texture_normal = ExtResource("5_s1n8u")
+texture_pressed = ExtResource("5_s1n8u")
+texture_hover = ExtResource("5_s1n8u")
+texture_disabled = ExtResource("5_s1n8u")
+texture_focused = ExtResource("5_s1n8u")
+script = ExtResource("4_xqvo5")
+
+[node name="ExitButton" type="TextureButton" parent="."]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = 40.0
+offset_right = 20.5
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../OptionsButton")
+focus_neighbor_bottom = NodePath("../StartButton")
+texture_normal = ExtResource("6_pruqj")
+texture_pressed = ExtResource("6_pruqj")
+texture_hover = ExtResource("6_pruqj")
+texture_disabled = ExtResource("6_pruqj")
+texture_focused = ExtResource("6_pruqj")
+script = ExtResource("4_xqvo5")

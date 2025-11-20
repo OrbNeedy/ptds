@@ -1,0 +1,93 @@
+[gd_scene load_steps=12 format=3 uid="uid://cw1uwkg3iasy4"]
+
+[ext_resource type="Script" uid="uid://b7p31cwh51u13" path="res://Scripts/background.gd" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://dgybi4x3lfw0d" path="res://Main.cs" id="1_uu6xs"]
+[ext_resource type="Script" uid="uid://3mdr6bv4helj" path="res://Scripts/BulletField.cs" id="3_3dxm6"]
+[ext_resource type="Texture2D" uid="uid://f3enua10riof" path="res://Assets/UI/FrigorisView.png" id="3_03owx"]
+[ext_resource type="Script" uid="uid://ba01nlbtrjo5l" path="res://Scripts/Ui.cs" id="4_lgr22"]
+[ext_resource type="Script" uid="uid://cfbgpcxqufp36" path="res://Scripts/SubUi.cs" id="5_20pc6"]
+[ext_resource type="PackedScene" uid="uid://cnuquc41oywao" path="res://Scenes/MainTitle.tscn" id="6_03owx"]
+[ext_resource type="PackedScene" uid="uid://c7xb1dle4vrao" path="res://Scenes/DifficultySelection.tscn" id="7_wkp8b"]
+[ext_resource type="PackedScene" uid="uid://c6bv650lnrtsj" path="res://Scenes/ShotTypeSelection.tscn" id="8_20pc6"]
+[ext_resource type="PackedScene" uid="uid://nt2jwgjesvym" path="res://Scenes/HUD.tscn" id="9_5vvyt"]
+[ext_resource type="PackedScene" uid="uid://dvmu3hkeinv61" path="res://Scenes/PauseScreen.tscn" id="10_wkp8b"]
+
+[node name="Main" type="Node"]
+process_mode = 3
+script = ExtResource("1_uu6xs")
+
+[node name="Background" type="Control" parent="."]
+process_mode = 1
+z_index = -10
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0
+script = ExtResource("1_glv2v")
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+texture = ExtResource("3_03owx")
+
+[node name="Game" type="Node2D" parent="." node_paths=PackedStringArray("SubUi")]
+process_mode = 1
+texture_filter = 1
+script = ExtResource("3_3dxm6")
+SubUi = NodePath("SubUI")
+BulletBoundaries = Rect2(0, 40, 640, 380)
+
+[node name="SubUI" type="Control" parent="Game"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0
+script = ExtResource("5_20pc6")
+
+[node name="UI" type="Control" parent="." node_paths=PackedStringArray("title", "difficultySelection", "shotSelection", "gameHud", "pauseScreen")]
+process_mode = 3
+z_index = 10
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0
+script = ExtResource("4_lgr22")
+title = NodePath("MainTitle")
+difficultySelection = NodePath("DifficultySelection")
+shotSelection = NodePath("ShotTypeSelection")
+gameHud = NodePath("HUD")
+pauseScreen = NodePath("PauseScreen")
+
+[node name="MainTitle" parent="UI" instance=ExtResource("6_03owx")]
+layout_mode = 1
+
+[node name="DifficultySelection" parent="UI" instance=ExtResource("7_wkp8b")]
+visible = false
+layout_mode = 1
+
+[node name="ShotTypeSelection" parent="UI" instance=ExtResource("8_20pc6")]
+visible = false
+layout_mode = 1
+
+[node name="HUD" parent="UI" instance=ExtResource("9_5vvyt")]
+visible = false
+layout_mode = 1
+
+[node name="PauseScreen" parent="UI" instance=ExtResource("10_wkp8b")]
+visible = false
+layout_mode = 1
+
+[node name="Timer" type="Timer" parent="."]
+process_mode = 3
+process_callback = 0
+autostart = true
+ignore_time_scale = true

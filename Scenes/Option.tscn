@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3 uid="uid://wm3lqsifxger"]
+
+[ext_resource type="Script" uid="uid://dh84q1ilagamf" path="res://Scenes/Option.cs" id="1_qum3a"]
+[ext_resource type="Texture2D" uid="uid://cqqvw72lugbr4" path="res://Assets/Spritesheets/Options.png" id="1_wuxk4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qum3a"]
+atlas = ExtResource("1_wuxk4")
+region = Rect2(0, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2a33a"]
+atlas = ExtResource("1_wuxk4")
+region = Rect2(26, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y1vd"]
+atlas = ExtResource("1_wuxk4")
+region = Rect2(52, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vn15"]
+atlas = ExtResource("1_wuxk4")
+region = Rect2(78, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uojhp"]
+atlas = ExtResource("1_wuxk4")
+region = Rect2(104, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehaem"]
+atlas = ExtResource("1_wuxk4")
+region = Rect2(130, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdp3b"]
+atlas = ExtResource("1_wuxk4")
+region = Rect2(156, 0, 26, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dshik"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qum3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2a33a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2y1vd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vn15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uojhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehaem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdp3b")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Option" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_qum3a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = -2
+sprite_frames = SubResource("SpriteFrames_dshik")
+autoplay = "default"
+frame_progress = 0.814967

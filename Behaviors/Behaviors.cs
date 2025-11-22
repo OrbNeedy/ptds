@@ -19,24 +19,28 @@ namespace MarkOfCain.Behaviors
             //GD.Print($"Moving bullet in X: {PositionsX[index]} Y: {PositionsY[index]}");
 
             Vector2 direction = Vector2.FromAngle(Rotations[index]);
-            if (PositionsX[index] <= boundaries.Position.X || PositionsX[index] >= boundaries.Size.X)
+            if (PositionsX[index] <= boundaries.Position.X)
             {
-                //GD.Print("X Bounce");
-                /*GD.Print("Initial direction: " + direction);
-                GD.Print("Initial direction (Angle): " + direction.Angle());
-                GD.Print("Initial angle: " + Rotations[index]);*/
                 direction.X *= -1;
-                PositionsX[index] += direction.X * Speeds[index] * (float)delta;
+                PositionsX[index] = boundaries.Position.X + (direction.X * Speeds[index] * (float)delta);
                 Int1s[index]--;
             }
-            if (PositionsY[index] <= boundaries.Position.Y || PositionsY[index] >= boundaries.Size.Y)
+            if (PositionsX[index] >= boundaries.Size.X)
             {
-                //GD.Print("Y Bounce");
-                /*GD.Print("Initial direction: " + direction);
-                GD.Print("Initial direction (Angle): " + direction.Angle());
-                GD.Print("Initial angle: " + Rotations[index]);*/
+                direction.X *= -1;
+                PositionsX[index] = boundaries.Size.X + (direction.X * Speeds[index] * (float)delta);
+                Int1s[index]--;
+            }
+            if (PositionsY[index] <= boundaries.Position.Y)
+            {
                 direction.Y *= -1;
-                PositionsY[index] += direction.Y * Speeds[index] * (float)delta;
+                PositionsY[index] = boundaries.Position.Y + (direction.Y * Speeds[index] * (float)delta);
+                Int1s[index]--;
+            }
+            if (PositionsY[index] >= boundaries.Size.Y)
+            {
+                direction.Y *= -1;
+                PositionsY[index] = boundaries.Size.Y + (direction.Y * Speeds[index] * (float)delta);
                 Int1s[index]--;
             }
 

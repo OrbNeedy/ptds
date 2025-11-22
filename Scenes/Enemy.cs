@@ -51,7 +51,7 @@ public partial class Enemy : Area2D
 
     public static void SomeThing(EnemyData data)
     {
-        GD.Print("Callback invoked");
+        //GD.Print("Callback invoked");
     }
 
     public override void _Ready()

@@ -32,53 +32,52 @@ public partial class Player : Area2D
     public bool PlayerControled = true;
 
     public EventHandler<SpawnBullet> callback;
+    public EventHandler<SpawnLaser> laserCallback;
 
     // Resources
     public const int maxPower = 100;
-    public float oldPower = 0;
-    public float power = 0;
-    public int lives = 0;
-    public int bombs = 0;
+    public float OldPower { get; set; } = 0;
+    public float Power { get; set; } = 0;
+    public int Lives { get; set; } = 0;
+    public int Bombs { get; set; } = 0;
 
     // Stats
-    int shotType = 0;
-    const float speed = 300;
-    public int hits = 0;
-    double iframes = 0;
-    float sineWaveCount = 0;
-    int maxShootCooldown = 4;
-    double shootCooldown = 0;
-    bool focusing = false;
-    public bool shooting = false;
-    bool laserMode = false;
-    bool usingLaser = false;
-    bool trickRotation = false;
+    public int ShotType { get; set; } = 0;
+    public const float speed = 300;
+    public int Hits { get; set; } = 0;
+    public double Iframes { get; set; } = 0;
+    public float SineWaveCount { get; set; } = 0;
+    public int MaxShootCooldown { get; set; } = 4;
+    public double ShootCooldown { get; set; } = 0;
+    public bool Focusing { get; set; } = false;
+    public bool Shooting { get; set; } = false;
+    public bool LaserMode { get; set; } = false;
+    public bool UsingLaser { get; set; } = false;
+    public bool TrickRotation { get; private set; } = false;
     BulletManager manager = new BulletManager();
 
     List<Rid> areasInside = new();
     List<Rid> grazeAreasInside = new();
+    List<Option> options = new();
 
     public override void _Ready()
     {
-        /*GD.Print("Layer: " + GetNode<Area2D>("ActivateBox").CollisionLayer);
-        GD.Print("Mask: " + GetNode<Area2D>("ActivateBox").CollisionMask);
-        GD.Print("Layer 2: " + GetNode<Area2D>("CollectionBox").CollisionLayer);
-        GD.Print("Mask 2: " + GetNode<Area2D>("CollectionBox").CollisionMask);
-        GD.Print("Layer 3: " + GetNode<Area2D>("Grazebox").CollisionLayer);
-        GD.Print("Mask 3: " + GetNode<Area2D>("Grazebox").CollisionMask);*/
     }
 
     public void Setup(int shotType, EventHandler<SpawnBullet> callback, EventHandler<SpawnLaser> laserCallback)
     {
-        power = 0;
-        lives = 2;
-        bombs = 2;
-        this.shotType = shotType;
+        Power = 0;
+        Lives = 2;
+        Bombs = 2;
+        ShotType = shotType;
+
+        this.callback = callback;
+        this.laserCallback = laserCallback;
+
+        manager.SpawnBulletRequest += this.callback;
+        manager.SpawnLaserRequest += this.laserCallback;
 
         UpdatePower();
-
-        manager.SpawnBulletRequest += callback;
-        manager.SpawnLaserRequest += laserCallback;
 
         if (PlayerControled)
         {
@@ -94,9 +93,9 @@ public partial class Player : Area2D
 
     public void Deactivate(EventHandler<SpawnBullet> callback, EventHandler<SpawnLaser> laserCallback)
     {
-        manager.SpawnBulletRequest -= callback;
-        manager.SpawnLaserRequest -= laserCallback;
-
+        manager.SpawnBulletRequest -= this.callback;
+        manager.SpawnLaserRequest -= this.laserCallback;
+        
         if (PlayerControled)
         {
             BodyShapeEntered -= OnBodyShapeEntered;
@@ -111,17 +110,17 @@ public partial class Player : Area2D
 
     public override void _Process(double delta)
     {
-        shooting = false;
-        sineWaveCount += (float)delta;
+        Shooting = false;
+        SineWaveCount += (float)delta;
 
         //GD.Print("Life: " + lives);
         //GD.Print("Bomb: " + bombs);
 
-        if (iframes > 0)
+        if (Iframes > 0)
         {
-            float sineResult = (Mathf.Sin(sineWaveCount * 8) * 0.3f) + 0.5f;
+            float sineResult = (Mathf.Sin(SineWaveCount * 8) * 0.3f) + 0.5f;
             GetNode<AnimatedSprite2D>("Sprite").SelfModulate = new Color(1f, 1f, 1f, sineResult);
-            iframes--;
+            Iframes--;
         } else
         {
             GetNode<AnimatedSprite2D>("Sprite").SelfModulate = new Color(1f, 1f, 1f, 1f);
@@ -129,25 +128,25 @@ public partial class Player : Area2D
 
         foreach (Rid area in areasInside)
         {
-            if (iframes <= 0)
+            if (Iframes <= 0)
             {
-                iframes = 180;
-                hits++;
-                lives--;
+                Iframes = 180;
+                Hits++;
+                Lives--;
 
-                if (lives <= 0)
+                if (Lives <= 0)
                 {
                     EmitSignal(SignalName.PlayerDeath);
                 }
             } 
 
-            EmitSignal(SignalName.PlayerHit, iframes <= 0, area, 0);
+            EmitSignal(SignalName.PlayerHit, Iframes <= 0, area, 0);
         }
 
         foreach (Rid area in grazeAreasInside)
         {
             // Only gain graze when not invulnerable (i.e not hit, no bomb used)
-            if (iframes <= 0)
+            if (Iframes <= 0)
             {
                 EmitSignal(SignalName.PlayerGraze, area);
             }
@@ -176,7 +175,7 @@ public partial class Player : Area2D
 
             if (Input.IsActionJustPressed("focus"))
             {
-                focusing = true;
+                Focusing = true;
                 GetNode<Sprite2D>("Focus").Visible = true;
                 GetNode<Sprite2D>("OutsideFocus").Visible = true;
                 CircleShape2D circle = new CircleShape2D();
@@ -186,7 +185,7 @@ public partial class Player : Area2D
 
             if (Input.IsActionJustReleased("focus"))
             {
-                focusing = false;
+                Focusing = false;
                 GetNode<Sprite2D>("Focus").Visible = false;
                 GetNode<Sprite2D>("OutsideFocus").Visible = false;
                 CircleShape2D circle = new CircleShape2D();
@@ -196,65 +195,68 @@ public partial class Player : Area2D
 
             if (Input.IsActionPressed("shoot"))
             {
-                shooting = true;
+                Shooting = true;
             }
         } else
         {
-            shooting = true;
+            Shooting = true;
         }
 
-        if (shooting)
+        if (Shooting)
         {
-            if (shootCooldown <= 0 && !usingLaser)
+            if (ShootCooldown <= 0 && !UsingLaser)
             {
                 //GD.Print("Creating something.");
                 manager.Spawn(Position);
-                shootCooldown = GlobalVariables.frame * maxShootCooldown;
+                ShootCooldown = GlobalVariables.frame * MaxShootCooldown;
             }
         }
 
         //GD.Print("Process laser state: " + usingLaser);
         //GD.Print("Process shooting state: " + shooting);
 
-        if (usingLaser) usingLaser = false;
+        if (UsingLaser) UsingLaser = false;
 
         if (vel.Length() > 0)
         {
             vel = vel.Normalized() * speed * (float)delta;
         }
 
-        if (focusing || !PlayerControled)
+        if (Focusing || !PlayerControled)
         {
             vel *= 2f / 5f;
             GetNode<Sprite2D>("OutsideFocus").Rotate(0.03f);
         }
 
-        if (trickRotation)
+        if (TrickRotation)
         {
             manager.aimAngle += Mathf.Tau * (float)delta * 0.3333f;
         }
 
         Position += vel;
-        if (shootCooldown > 0) shootCooldown -= delta;
+        if (ShootCooldown > 0) ShootCooldown -= delta;
 
-        power = Mathf.Clamp(power, 0, maxPower);
+        Power = Mathf.Clamp(Power, 0, maxPower);
 
-        if (oldPower != power)
+        if (OldPower != Power)
         {
-            oldPower = power;
+            OldPower = Power;
             UpdatePower();
-            EmitSignal(SignalName.PlayerPowerChange, power);
+            EmitSignal(SignalName.PlayerPowerChange, Power);
         }
+        
         Position = Position.Clamp(new Vector2(10, 50), new Vector2(630, 370));
+        
+        UpdateOptions(ShotType, Power);
     }
 
     public bool IsUsingLaser()
     {
-        if (!laserMode) return false;
+        if (!LaserMode) return false;
         //GD.Print("Laser state: " + usingLaser);
         //GD.Print("Shooting state: " + shooting);
-        usingLaser = true;
-        return shooting;
+        UsingLaser = true;
+        return Shooting;
     }
 
     public void UpdatePower()
@@ -265,10 +267,12 @@ public partial class Player : Area2D
         manager.shape = (int)Shapes.PlayerProjectile;
         manager.aimAngle = Mathf.Pi;
 
-        float percent = power / 100;
+        float percent = Power / 100f;
         int floorPercent = Mathf.FloorToInt(percent);
 
-        switch ((ShotTypes)shotType)
+        int optionAmount = 0;
+
+        switch ((ShotTypes)ShotType)
         {
             case ShotTypes.Wide:
                 manager.bulletAngle = Mathf.Pi / (20f + (30f * percent));
@@ -278,12 +282,17 @@ public partial class Player : Area2D
                 manager.sprite = (int)Sprites.Bullet;
                 manager.transparency = 0.325f;
                 manager.penetrate = 0;
-                maxShootCooldown = 4;
-                trickRotation = false;
-                laserMode = false;
+                MaxShootCooldown = 6;
+                TrickRotation = false;
+                LaserMode = false;
+
+                if (Power >= 20)
+                {
+                    optionAmount = 2;
+                }
                 break;
             case ShotTypes.Focus:
-                if (power >= 50)
+                if (Power >= 50)
                 {
                     manager.bulletAngle = 0;
                     manager.amount = 1;
@@ -292,13 +301,13 @@ public partial class Player : Area2D
                     manager.color = (int)ColorVar.Orange;
                     manager.transparency = 0.325f;
                     //manager.penetrate = 1;
-                    maxShootCooldown = 1;
+                    MaxShootCooldown = 1;
                     manager.behavior = (int)LaserAIs.Player;
                     manager.laser = true;
                     manager.thickness = 10;
                     manager.maxTime = (float)(GlobalVariables.frame * 16);
-                    trickRotation = false;
-                    laserMode = true;
+                    TrickRotation = false;
+                    LaserMode = true;
                 } else
                 {
                     manager.bulletAngle = Mathf.Pi / 90f;
@@ -308,29 +317,95 @@ public partial class Player : Area2D
                     manager.color = (int)ColorVar.Red;
                     manager.transparency = 0.325f;
                     manager.penetrate = 1;
-                    maxShootCooldown = 2;
-                    trickRotation = false;
-                    laserMode = false;
+                    MaxShootCooldown = 2;
+                    TrickRotation = false;
+                    LaserMode = false;
+                }
+
+                if (Power >= 20)
+                {
+                    optionAmount = 2;
                 }
                 break;
             case ShotTypes.Trick:
             default:
                 // Max Level Stats on comment
-                manager.amount = 3; // 6
-                manager.layers = 1 + Mathf.FloorToInt(2 * percent); // 2
-                manager.bulletAngle = Mathf.Pi * 2 / (float)manager.amount; // Mathf.Pi * 2 / 6
-                manager.minSpeed = 400 - Mathf.FloorToInt(100 * percent);
-                manager.maxSpeed = 400 + Mathf.FloorToInt(200 * percent); // 400
+                manager.amount = 0; // 6
+                manager.layers = 0; // 2
+
+                optionAmount = Mathf.Clamp(Mathf.CeilToInt(3 * Power / (float)maxPower), 1, 3);
+                /*manager.bulletAngle = Mathf.Pi * 2 / (float)manager.amount; // Mathf.Pi * 2 / 6
+                manager.maxSpeed = manager.minSpeed = 400;
                 manager.point = true;
                 manager.sprite = (int)Sprites.Diamond;
                 manager.transparency = 0.325f;
                 manager.penetrate = 0;
                 manager.behavior = (int)BulletAIs.Bounce;
                 manager.int1 = 2 + Mathf.FloorToInt(2 * percent);
-                maxShootCooldown = 6 + (3 * floorPercent); // 9
-                laserMode = false;
-                trickRotation = true;
+                MaxShootCooldown = 6 + (3 * floorPercent); // 9
+                LaserMode = false;
+                TrickRotation = true;*/
                 break;
+        }
+        ModifyOptions(optionAmount, ShotType, Power);
+    }
+
+    public void UpdateOptions(int newShotType, float newPower)
+    {
+        Vector2 baseOffset = new Vector2(0, -1);
+        baseOffset *= Focusing ? 20 : 40;
+        for (int i = 0; i < options.Count; i++)
+        {
+            Vector2 newOffset = baseOffset.Rotated(Mathf.Pi * i);
+            if ((ShotTypes)ShotType == ShotTypes.Trick)
+            {
+                newOffset = baseOffset.Rotated((2 * SineWaveCount) + (i * Mathf.Tau / options.Count));
+            }
+
+            options[i].targetPosition = Position + newOffset;
+            options[i].directionFromSource = Position.DirectionTo(Position + newOffset).Angle();
+            //GD.Print("Shooting is set to " + Shooting);
+            options[i].shooting = Shooting;
+            //GD.Print("Options shooting: " + options[i].shooting);
+            options[i].UpdatePower(newShotType, newPower);
+        }
+    }
+
+    public void ModifyOptions(int newAmount, int newShotType, float newPower)
+    {
+        if (newAmount == 0)
+        {
+            for (int i = 0; i < options.Count; i++)
+            {
+                RemoveChild(options[i]);
+                options[i].QueueFree();
+            }
+
+            options.Clear();
+            return;
+        }
+
+        if (newAmount != options.Count)
+        {
+            for (int i = 0; i < options.Count; i++)
+            {
+                RemoveChild(options[i]);
+                options[i].QueueFree();
+            }
+            options.Clear();
+
+            for (int i = 0; i < newAmount; i++)
+            {
+                Option optionInstance = (Option)GD.Load<PackedScene>("res://Scenes/Option.tscn").Instantiate();
+                optionInstance.TopLevel = true;
+                optionInstance.Position = Position;
+                optionInstance.ConnectCallbacks(callback, laserCallback);
+                optionInstance.UpdatePower(newShotType, newPower);
+
+                AddChild(optionInstance);
+                options.Add(optionInstance);
+                //GD.Print("Adding option N° " + i);
+            }
         }
     }
 

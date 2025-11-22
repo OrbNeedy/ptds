@@ -99,8 +99,8 @@ public partial class Main : Node
 
         currentStageScript = new StageScript();
 
-        userInterface.UpdateBomb(GlobalVariables.playerScene.bombs);
-        userInterface.UpdateLife(GlobalVariables.playerScene.lives);
+        userInterface.UpdateBomb(GlobalVariables.playerScene.Bombs);
+        userInterface.UpdateLife(GlobalVariables.playerScene.Lives);
         BulletField.SetProcess(true);
     }
 
@@ -201,23 +201,23 @@ public partial class Main : Node
         {
             case (int)ItemType.BombItem:
                 //GD.Print("Increased bomb count");
-                GlobalVariables.playerScene.bombs++;
-                userInterface.UpdateBomb(GlobalVariables.playerScene.bombs);
+                GlobalVariables.playerScene.Bombs++;
+                userInterface.UpdateBomb(GlobalVariables.playerScene.Bombs);
                 BulletField.AddText("Bomb", GlobalVariables.playerScene.Position);
                 break;
             case (int)ItemType.FullItem:
                 //GD.Print("Full power");
-                GlobalVariables.playerScene.power = Player.maxPower;
+                GlobalVariables.playerScene.Power = Player.maxPower;
                 BulletField.AddText("Full Power", GlobalVariables.playerScene.Position);
                 break;
             case (int)ItemType.PowerItem:
                 //GD.Print("Power increase");
-                GlobalVariables.playerScene.power += 1f;
+                GlobalVariables.playerScene.Power += 1f;
                 break;
             case (int)ItemType.LifeItem:
                 //GD.Print("Increased life count");
-                GlobalVariables.playerScene.lives++;
-                userInterface.UpdateLife(GlobalVariables.playerScene.lives);
+                GlobalVariables.playerScene.Lives++;
+                userInterface.UpdateLife(GlobalVariables.playerScene.Lives);
                 BulletField.AddText("Life Up", GlobalVariables.playerScene.Position);
                 break;
             case (int)ItemType.PointItem:
@@ -238,7 +238,7 @@ public partial class Main : Node
     {
         if (miss)
         {
-            userInterface.UpdateLife(GlobalVariables.playerScene.lives);
+            userInterface.UpdateLife(GlobalVariables.playerScene.Lives);
         }
     }
 

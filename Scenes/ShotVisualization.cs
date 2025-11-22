@@ -30,13 +30,13 @@ public partial class ShotVisualization : Control
         shotUpgradeTimer += delta;
         if (shotUpgradeTimer >= GlobalVariables.frame * 60)
         {
-            playerInstance.power += 20;
-            if (playerInstance.power > 100)
+            playerInstance.Power += 20;
+            if (playerInstance.Power > 100)
             {
-                playerInstance.power = 0;
+                playerInstance.Power = 0;
             }
             shotUpgradeTimer = 0;
-            powerCounter.targetDisplayedIcons = (int)playerInstance.power;
+            powerCounter.targetDisplayedIcons = (int)playerInstance.Power;
         }
     }
 
@@ -47,7 +47,7 @@ public partial class ShotVisualization : Control
         playerInstance.Setup(shotType, OnBulletSpawnRequest, OnLaserSpawnRequest);
 
         shotUpgradeTimer = 0;
-        powerCounter.targetDisplayedIcons = (int)playerInstance.power;
+        powerCounter.targetDisplayedIcons = (int)playerInstance.Power;
     }
 
     public void SwitchProcess(bool process)
